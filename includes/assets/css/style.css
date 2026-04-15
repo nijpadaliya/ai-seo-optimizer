@@ -1,0 +1,452 @@
+/*
+ * AI SEO Optimizer – Admin Styles
+ * Clean, modern UI using WordPress admin colour variables.
+ *
+ * Structure:
+ *  1. Reset & base
+ *  2. Page layout
+ *  3. Controls bar
+ *  4. Tabs
+ *  5. Score ring
+ *  6. Breakdown table & bars
+ *  7. Issue / suggestion lists
+ *  8. AI panel
+ *  9. Internal links table
+ * 10. Post search autocomplete
+ * 11. Notices
+ * 12. Empty states
+ * 13. Spinner
+ * 14. Responsive
+ */
+
+/* ── 1. Reset & base ───────────────────────────────────────────────────────── */
+.ai-seo-wrap *,
+.ai-seo-wrap *::before,
+.ai-seo-wrap *::after {
+	box-sizing: border-box;
+}
+
+.ai-seo-wrap {
+	font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+	color: #1d2327;
+}
+
+/* ── 2. Page layout ────────────────────────────────────────────────────────── */
+.ai-seo-page-title {
+	display: flex;
+	align-items: center;
+	gap: 8px;
+	margin-bottom: 20px !important;
+}
+
+.ai-seo-page-title .dashicons {
+	color: #2271b1;
+	font-size: 26px;
+	width: 26px;
+	height: 26px;
+}
+
+.ai-seo-version {
+	font-size: 12px;
+	font-weight: 400;
+	color: #757575;
+	margin-left: 4px;
+}
+
+.ai-seo-app {
+	max-width: 1100px;
+}
+
+.ai-seo-app .card {
+	background: #fff;
+	border: 1px solid #c3c4c7;
+	border-radius: 6px;
+	padding: 20px;
+	margin-bottom: 16px;
+	box-shadow: 0 1px 3px rgba(0,0,0,.04);
+}
+
+/* ── 3. Controls bar ────────────────────────────────────────────────────────── */
+.ai-seo-controls__row {
+	display: flex;
+	gap: 16px;
+	align-items: flex-end;
+	flex-wrap: wrap;
+}
+
+.ai-seo-controls__field {
+	display: flex;
+	flex-direction: column;
+	gap: 4px;
+	flex: 1 1 220px;
+}
+
+.ai-seo-controls__field label {
+	font-weight: 600;
+	font-size: 13px;
+	color: #1d2327;
+}
+
+.ai-seo-controls__field--action {
+	flex: 0 0 auto;
+	justify-content: flex-end;
+}
+
+/* ── 4. Tabs ─────────────────────────────────────────────────────────────────── */
+.ai-seo-tabs {
+	display: flex;
+	gap: 0;
+	border-bottom: 2px solid #c3c4c7;
+	margin-bottom: 0;
+}
+
+.ai-seo-tab {
+	padding: 10px 18px;
+	background: none;
+	border: none;
+	border-bottom: 3px solid transparent;
+	margin-bottom: -2px;
+	cursor: pointer;
+	font-size: 13px;
+	font-weight: 500;
+	color: #555d66;
+	transition: color .15s, border-color .15s;
+}
+
+.ai-seo-tab:hover {
+	color: #2271b1;
+}
+
+.ai-seo-tab--active {
+	color: #2271b1;
+	border-bottom-color: #2271b1;
+}
+
+.ai-seo-panel {
+	border-top: none;
+	border-top-left-radius: 0;
+	border-top-right-radius: 0;
+}
+
+/* ── 5. Score ring ───────────────────────────────────────────────────────────── */
+.ai-seo-overview {
+	display: flex;
+	flex-direction: column;
+	gap: 20px;
+}
+
+.ai-seo-overview__score {
+	display: flex;
+	align-items: center;
+	gap: 24px;
+	flex-wrap: wrap;
+}
+
+.ai-seo-score-ring {
+	position: relative;
+	width: 120px;
+	height: 120px;
+	flex-shrink: 0;
+}
+
+.ai-seo-score-ring svg {
+	width: 100%;
+	height: 100%;
+}
+
+.ai-seo-score-ring__track {
+	stroke: #e8eaed;
+}
+
+.ai-seo-score-ring--good  .ai-seo-score-ring__progress { stroke: #46b450; }
+.ai-seo-score-ring--ok    .ai-seo-score-ring__progress { stroke: #ffb900; }
+.ai-seo-score-ring--poor  .ai-seo-score-ring__progress { stroke: #dc3232; }
+
+.ai-seo-score-ring__label {
+	position: absolute;
+	inset: 0;
+	display: flex;
+	flex-direction: column;
+	align-items: center;
+	justify-content: center;
+}
+
+.ai-seo-score-ring__number {
+	font-size: 28px;
+	font-weight: 700;
+	line-height: 1;
+}
+
+.ai-seo-score-ring__grade {
+	font-size: 14px;
+	font-weight: 600;
+	color: #555;
+}
+
+.ai-seo-overview__meta p {
+	margin: 4px 0;
+	font-size: 13px;
+	color: #555d66;
+}
+
+/* ── 6. Breakdown table & bars ───────────────────────────────────────────────── */
+.ai-seo-breakdown {
+	border-collapse: collapse;
+	width: 100%;
+	font-size: 13px;
+}
+
+.ai-seo-breakdown th,
+.ai-seo-breakdown td {
+	padding: 8px 10px;
+	text-align: left;
+	border-bottom: 1px solid #e8eaed;
+}
+
+.ai-seo-breakdown th {
+	background: #f6f7f7;
+	font-weight: 600;
+	font-size: 12px;
+	text-transform: uppercase;
+	letter-spacing: .5px;
+	color: #555d66;
+}
+
+.ai-seo-bar {
+	background: #e8eaed;
+	border-radius: 4px;
+	height: 10px;
+	overflow: hidden;
+	width: 100%;
+	min-width: 80px;
+}
+
+.ai-seo-bar__fill {
+	height: 100%;
+	border-radius: 4px;
+	transition: width .4s ease;
+}
+
+.ai-seo-bar__fill--good { background: #46b450; }
+.ai-seo-bar__fill--ok   { background: #ffb900; }
+.ai-seo-bar__fill--poor { background: #dc3232; }
+
+/* ── 7. Issue / suggestion lists ─────────────────────────────────────────────── */
+.ai-seo-list {
+	list-style: none;
+	margin: 0;
+	padding: 0;
+}
+
+.ai-seo-list__item {
+	display: flex;
+	align-items: flex-start;
+	gap: 8px;
+	padding: 8px 0;
+	border-bottom: 1px solid #f0f0f0;
+	font-size: 13px;
+	line-height: 1.5;
+}
+
+.ai-seo-list__item:last-child {
+	border-bottom: none;
+}
+
+.ai-seo-list--issues  .ai-seo-list__item { color: #50575e; }
+.ai-seo-list--suggestions .ai-seo-list__item { color: #2c3338; }
+
+.ai-seo-empty {
+	color: #757575;
+	font-size: 13px;
+	font-style: italic;
+}
+
+/* ── 8. AI panel ─────────────────────────────────────────────────────────────── */
+.ai-seo-ai-panel__controls {
+	display: flex;
+	gap: 10px;
+	align-items: center;
+	flex-wrap: wrap;
+	margin-bottom: 8px;
+}
+
+.ai-seo-select {
+	flex: 1 1 240px;
+}
+
+.ai-seo-ai-panel__quota {
+	font-size: 12px;
+	color: #757575;
+	margin: 0 0 10px;
+}
+
+.ai-seo-ai-panel__result {
+	margin-top: 12px;
+	background: #f0f6fc;
+	border: 1px solid #c3d9ff;
+	border-radius: 4px;
+	padding: 12px;
+}
+
+.ai-seo-ai-panel__result pre {
+	white-space: pre-wrap;
+	word-wrap: break-word;
+	font-family: inherit;
+	font-size: 13px;
+	margin: 0;
+	line-height: 1.6;
+}
+
+/* ── 9. Internal links table ─────────────────────────────────────────────────── */
+.ai-seo-links-panel {
+	display: flex;
+	flex-direction: column;
+	gap: 12px;
+}
+
+.ai-seo-links-table {
+	font-size: 13px;
+}
+
+.ai-seo-links-table th {
+	background: #f6f7f7;
+	font-size: 12px;
+	text-transform: uppercase;
+	letter-spacing: .4px;
+	color: #555d66;
+}
+
+/* ── 10. Post search autocomplete ────────────────────────────────────────────── */
+.ai-seo-post-search {
+	position: relative;
+}
+
+.ai-seo-post-search__input-wrap {
+	display: flex;
+	align-items: center;
+	gap: 6px;
+}
+
+.ai-seo-post-search__results {
+	position: absolute;
+	top: 100%;
+	left: 0;
+	right: 0;
+	background: #fff;
+	border: 1px solid #c3c4c7;
+	border-top: none;
+	border-radius: 0 0 4px 4px;
+	list-style: none;
+	margin: 0;
+	padding: 0;
+	z-index: 9999;
+	box-shadow: 0 4px 12px rgba(0,0,0,.1);
+	max-height: 240px;
+	overflow-y: auto;
+}
+
+.ai-seo-post-search__results li {
+	border-bottom: 1px solid #f0f0f0;
+}
+
+.ai-seo-post-search__results li:last-child {
+	border-bottom: none;
+}
+
+.ai-seo-post-search__results .button-link {
+	display: block;
+	padding: 9px 14px;
+	text-align: left;
+	width: 100%;
+	font-size: 13px;
+	color: #2271b1;
+	text-decoration: none;
+	transition: background .1s;
+}
+
+.ai-seo-post-search__results .button-link:hover {
+	background: #f0f6fc;
+}
+
+/* ── 11. Notices ─────────────────────────────────────────────────────────────── */
+.ai-seo-notice {
+	padding: 10px 14px;
+	border-left: 4px solid;
+	border-radius: 0 4px 4px 0;
+	font-size: 13px;
+	margin: 8px 0;
+}
+
+.ai-seo-notice--error   { background: #fef7f7; border-color: #dc3232; color: #8a1f1f; }
+.ai-seo-notice--warning { background: #fffaed; border-color: #ffb900; color: #7a6200; }
+.ai-seo-notice--success { background: #f0fff4; border-color: #46b450; color: #1e4a22; }
+
+/* ── 12. Empty states ────────────────────────────────────────────────────────── */
+.ai-seo-empty-state {
+	text-align: center;
+	padding: 48px 24px !important;
+}
+
+.ai-seo-empty-state__icon {
+	font-size: 48px;
+	margin-bottom: 12px;
+}
+
+.ai-seo-empty-state h2 {
+	margin: 0 0 8px;
+	font-size: 18px;
+}
+
+.ai-seo-empty-state p {
+	color: #757575;
+	font-size: 14px;
+}
+
+.ai-seo-loading-placeholder {
+	padding: 24px;
+	color: #757575;
+}
+
+/* ── 13. Spinner ─────────────────────────────────────────────────────────────── */
+.ai-seo-spinner {
+	display: inline-block;
+	width: 14px;
+	height: 14px;
+	border: 2px solid rgba(255,255,255,.5);
+	border-top-color: #fff;
+	border-radius: 50%;
+	animation: ai-seo-spin .7s linear infinite;
+	vertical-align: middle;
+	margin-right: 4px;
+}
+
+/* Adjust for light backgrounds (e.g., secondary buttons) */
+.button:not(.button-primary) .ai-seo-spinner {
+	border-color: rgba(0,0,0,.15);
+	border-top-color: #2271b1;
+}
+
+@keyframes ai-seo-spin {
+	to { transform: rotate(360deg); }
+}
+
+/* ── 14. Responsive ──────────────────────────────────────────────────────────── */
+@media (max-width: 782px) {
+	.ai-seo-controls__row {
+		flex-direction: column;
+	}
+
+	.ai-seo-overview__score {
+		flex-direction: column;
+		align-items: flex-start;
+	}
+
+	.ai-seo-tabs {
+		overflow-x: auto;
+	}
+
+	.ai-seo-breakdown th:nth-child(4),
+	.ai-seo-breakdown td:nth-child(4) {
+		display: none;
+	}
+}
